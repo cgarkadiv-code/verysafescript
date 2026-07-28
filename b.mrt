@@ -9,17 +9,15 @@
       "Ident": "StiPage",
       "Name": "Page1",
       "Components": {
-        "0": {
-          "Ident": "StiText",
-          "Name": "ChildOutput",
-          "ClientRectangle": "0.5,0.5,18,2",
-          "Text": {
-            "Value": "=\"Child Output: \" + ExecuteCustomScript()"
-          },
-          "Font": ";10;Italic;",
-          "Brush": "solid:240,240,240"
-        }
-      }
+		  "0": {
+			"Ident": "StiText",
+			"Name": "ChildOutput",
+			"ClientRectangle": "0.5,0.5,18,2",
+			"Text": {
+			  "Value": "Child Output: {ExecuteCustomScript()}"
+			}
+		  }
+		}
     }
   },
   "Script": "using System;\nnamespace Reports\n{\n    public class CompiledChildReport : Stimulsoft.Report.StiReport\n    {\n        public string ExecuteCustomScript()\n        {\n            return \"Executed C# Compilation at runtime: \" + DateTime.Now.ToString(\"O\");\n        }\n    }\n}"
