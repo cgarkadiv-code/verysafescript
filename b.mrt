@@ -1,24 +1,27 @@
 {
-  "ReportVersion": "2024.1.1",
-  "ReportGuid": "child_0002",
-  "ReportName": "CompiledChildReport",
+  "ReportVersion": "2020.4.2",
+  "ReportGuid": "child_mrt_67890",
+  "ReportName": "ChildReport",
   "CalculationMode": "Compilation",
   "ScriptLanguage": "CSharp",
+  "ReportUnit": "Centimeters",
   "Pages": {
     "0": {
       "Ident": "StiPage",
       "Name": "Page1",
       "Components": {
-		  "0": {
-			"Ident": "StiText",
-			"Name": "ChildOutput",
-			"ClientRectangle": "0.5,0.5,18,2",
-			"Text": {
-			  "Value": "Child Output: {ExecuteCustomScript()}"
-			}
-		  }
-		}
+        "0": {
+          "Ident": "StiText",
+          "Name": "ChildOutput",
+          "ClientRectangle": "0,0,19,2",
+          "Text": {
+            "Value": "Child Output: {ExecuteCustomScript()}"
+          },
+          "Font": ";12;Italic;",
+          "Brush": "solid:240,240,240"
+        }
+      }
     }
   },
-  "Script": "using System;\nnamespace Reports\n{\n    public class CompiledChildReport : Stimulsoft.Report.StiReport\n    {\n        public string ExecuteCustomScript()\n        {\n            return \"Executed C# Compilation at runtime: \" + DateTime.Now.ToString(\"O\");\n        }\n    }\n}"
+  "Script": "using System;\nusing System.Drawing;\nusing Stimulsoft.Report;\nusing Stimulsoft.Report.Dictionary;\nusing Stimulsoft.Report.Components;\n\nnamespace Reports\n{\n    public class ChildReport : Stimulsoft.Report.StiReport\n    {\n        public ChildReport() \n        {\n            this.InitializeComponent();\n        }\n\n        public string ExecuteCustomScript()\n        {\n            return \"Successfully executed custom C# method!\";\n        }\n    }\n}"
 }
